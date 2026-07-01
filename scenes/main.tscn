@@ -1,0 +1,111 @@
+[gd_scene load_steps=11 format=3 uid="uid://cqkj5q40y3mtl"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_0826k"]
+[ext_resource type="Texture2D" uid="uid://bw0n13rbfo38a" path="res://assets/grass.png" id="3_n8vfo"]
+[ext_resource type="Texture2D" uid="uid://djvyj6cxdclr0" path="res://assets/flowers.png" id="4_83j6j"]
+[ext_resource type="PackedScene" uid="uid://drdb3k1gcyctn" path="res://scenes/player.tscn" id="4_qi6tu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p04ij"]
+size = Vector2(173, 2578.5)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ohnnj"]
+texture = ExtResource("4_83j6j")
+texture_region_size = Vector2i(400, 408)
+1:1/size_in_atlas = Vector2i(1, 2)
+1:1/0 = 0
+2:1/size_in_atlas = Vector2i(1, 2)
+2:1/0 = 0
+3:1/size_in_atlas = Vector2i(1, 2)
+3:1/0 = 0
+4:1/size_in_atlas = Vector2i(1, 2)
+4:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_h8xt0"]
+sources/0 = SubResource("TileSetAtlasSource_ohnnj")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hbjb4"]
+texture = ExtResource("3_n8vfo")
+margins = Vector2i(0, 33)
+separation = Vector2i(0, 6)
+texture_region_size = Vector2i(395, 400)
+1:0/0 = 0
+2:0/size_in_atlas = Vector2i(3, 1)
+2:0/0 = 0
+1:1/0 = 0
+1:2/0 = 0
+1:3/0 = 0
+2:3/size_in_atlas = Vector2i(2, 1)
+2:3/0 = 0
+2:1/size_in_atlas = Vector2i(3, 1)
+2:1/0 = 0
+2:2/size_in_atlas = Vector2i(2, 1)
+2:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1p80u"]
+texture = ExtResource("4_83j6j")
+texture_region_size = Vector2i(400, 413)
+1:1/size_in_atlas = Vector2i(1, 2)
+1:1/0 = 0
+2:1/size_in_atlas = Vector2i(1, 2)
+2:1/0 = 0
+3:1/size_in_atlas = Vector2i(1, 2)
+3:1/0 = 0
+4:1/size_in_atlas = Vector2i(1, 2)
+4:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_xky6y"]
+tile_size = Vector2i(400, 400)
+sources/0 = SubResource("TileSetAtlasSource_hbjb4")
+sources/1 = SubResource("TileSetAtlasSource_1p80u")
+
+[node name="main" type="Node"]
+script = ExtResource("1_0826k")
+
+[node name="player" parent="." instance=ExtResource("4_qi6tu")]
+z_index = 3
+position = Vector2(584, 328)
+
+[node name="Camera2D" parent="player" index="1"]
+limit_left = 0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-90.5, 850.5)
+shape = SubResource("RectangleShape2D_p04ij")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(2470, 850.5)
+shape = SubResource("RectangleShape2D_p04ij")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1181.75, -72)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_p04ij")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1206, 1745)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_p04ij")
+
+[node name="TileMap2" type="TileMap" parent="."]
+scale = Vector2(0.05, 0.05)
+tile_set = SubResource("TileSet_h8xt0")
+format = 2
+layer_0/tile_data = PackedInt32Array(37946161, 65536, 1, 44041062, 65536, 1, 46138068, 131072, 1, 34144859, 196608, 1, 29688625, 262144, 1, 40108599, 262144, 1, 37225296, 196608, 1, 28312259, 196608, 1, 38798236, 131072, 1)
+
+[node name="TileMap" type="TileMap" parent="TileMap2"]
+position = Vector2(7780, 4140)
+scale = Vector2(1.42, 1)
+tile_set = SubResource("TileSet_xky6y")
+format = 2
+layer_0/name = "0"
+layer_0/tile_data = PackedInt32Array(-458731, 65536, 0, -327674, 65536, 0, -262144, 65536, 0, -458707, 65536, 0, -524231, 65536, 0, -458781, 65536, 0, -589842, 65536, 0, 393221, 65536, 0, 393205, 65536, 0, 393204, 65536, 0, 458728, 65536, 0, 393238, 65536, 0, 393239, 65536, 0, 393292, 65536, 0, 458815, 65536, 0, 655401, 65536, 0, 720926, 65536, 0, 655407, 65536, 0, -131069, 65536, 0, 1114099, 65536, 0, 1048588, 65536, 0, 1376267, 65536, 0, 1507309, 65536, 0, 917522, 65536, 0, 720923, 65536, 0, 786448, 65536, 0, 983073, 131072, 0, -262167, 131072, 0, -327697, 131072, 0, 65506, 131072, 0, 262175, 131072, 0, 262170, 131072, 0, 655361, 131072, 0, 786428, 131072, 0, 1245159, 131072, 0, 1048565, 131072, 0, 1048567, 131072, 0, 524314, 131072, 0, 983057, 131072, 0, 983066, 131072, 0, 1048614, 131072, 0)
+layer_1/name = "1"
+layer_1/tile_data = PackedInt32Array(65542, 131072, 1, -327681, 131072, 1, -393193, 131072, 1, 917472, 131072, 1, 786399, 131072, 1, -589818, 131072, 1, 1769449, 131072, 1, 1310716, 131072, 1, 42, 131072, 1, -458696, 131072, 1, 196650, 131072, 1, 1376267, 131072, 1, 851980, 131072, 1, 524292, 131072, 1, 1441846, 131072, 1, 393239, 131072, 1, -262134, 65536, 1, 196592, 65536, 1, 720885, 65536, 1, -196612, 65536, 1, 1376245, 65536, 1, 65562, 65536, 1, 196634, 65536, 1, 589838, 65536, 1)
+layer_2/name = "2"
+layer_2/tile_data = PackedInt32Array()
+
+[connection signal="pick_flower" from="player" to="." method="_on_player_pick_flower"]
+
+[editable path="player"]

@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://cqkj5q40y3mtl"]
+
+[ext_resource type="Texture2D" uid="uid://cwja8aypaj7tb" path="res://assets/map.png" id="1_3p2dn"]
+[ext_resource type="Script" path="res://main.gd" id="1_ncsie"]
+[ext_resource type="PackedScene" uid="uid://bbury8yjuk16c" path="res://scenes/flower.tscn" id="3_aly4n"]
+[ext_resource type="PackedScene" uid="uid://drdb3k1gcyctn" path="res://scenes/player.tscn" id="4_qi6tu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l5wa8"]
+size = Vector2(654, 20)
+
+[node name="main" type="Node"]
+script = ExtResource("1_ncsie")
+flower_scene = ExtResource("3_aly4n")
+
+[node name="background" type="Sprite2D" parent="."]
+scale = Vector2(0.484506, 0.398082)
+texture = ExtResource("1_3p2dn")
+centered = false
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("4_qi6tu")]
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="ColorRect" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(211, 305)
+shape = SubResource("RectangleShape2D_l5wa8")

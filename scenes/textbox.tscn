@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://c12l6sc1n5xue"]
+
+[ext_resource type="Texture2D" uid="uid://da5unba8osewx" path="res://assets/dialog_box.png" id="1_7vld6"]
+
+[node name="textbox" type="Node2D"]
+scale = Vector2(0.5, 0.5)
+metadata/_edit_group_ = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_7vld6")
+region_rect = Rect2(0, 0, 80, 102)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 14.0
+offset_top = 2.0
+offset_right = 23.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "E"
+horizontal_alignment = 1
